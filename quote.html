@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a Quote | Cardinal Points Farm Mapping</title>
+<meta name="description" content="Answer three quick questions to request a farm map quote. No commitment.">
+<meta name="theme-color" content="#F1EAD9">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="https://cardinalpointsmapping.com/og-image.png">
+<meta property="og:title" content="Request a Quote | Cardinal Points Farm Mapping">
+<meta property="og:description" content="Answer three quick questions to request a farm map quote. No commitment.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cardinalpointsmapping.com/quote.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="lightbox.js" defer></script>
+<script src="stack.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img class="mark" src="img/emblem-navy.png" alt="" width="44" height="44"><span>Cardinal Points<small>Farm Mapping Services</small></span></a>
+    <nav aria-label="Main"><a href="index.html">Home</a><a href="maps.html">Maps</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Request a quote</p>
+    <h1>Three quick questions.</h1>
+    <p class="lede">No commitment, no phone call required. I&rsquo;ll follow up by email.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">
+    <form class="qform" id="quote-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+      <input type="hidden" name="subject" value="New farm map quote request">
+      <input type="hidden" name="from_name" value="Cardinal Points website">
+      <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off">
+
+      <fieldset>
+        <legend><span>1</span> About how big is your operation?</legend>
+        <p class="hint">Every size is welcome. This just helps me point you to the right option.</p>
+        <div class="opts"><label class="opt"><input type="radio" name="Operation size" value="Up to 5 ranches or areas (Starter)" required><span>Up to 5 ranches/areas <em>Starter</em></span></label><label class="opt"><input type="radio" name="Operation size" value="6 to 10 ranches or areas (Standard)" required><span>6 to 10 ranches or areas <em>Standard</em></span></label><label class="opt"><input type="radio" name="Operation size" value="More than 10 ranches or areas (Custom quote)" required><span>More than 10 ranches or areas <em>Custom quote</em></span></label><label class="opt"><input type="radio" name="Operation size" value="Not sure yet" required><span>Not sure yet</span></label></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>2</span> Do you have field maps already?</legend>
+        <p class="hint">If you do, I may ask you to send them over later.</p>
+        <div class="opts"><label class="opt"><input type="radio" name="Existing maps" value="No, starting from scratch" required><span>No, starting from scratch</span></label><label class="opt"><input type="radio" name="Existing maps" value="Yes, and I would like something better" required><span>Yes, and I&rsquo;d like something better</span></label><label class="opt"><input type="radio" name="Existing maps" value="Yes, but they are out of date" required><span>Yes, but they&rsquo;re out of date</span></label></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>3</span> When would you like to get started?</legend>
+        <div class="opts"><label class="opt"><input type="radio" name="Timing" value="As soon as possible" required><span>As soon as possible</span></label><label class="opt"><input type="radio" name="Timing" value="Before next season" required><span>Before next season</span></label><label class="opt"><input type="radio" name="Timing" value="Just exploring for now" required><span>Just exploring for now</span></label></div>
+      </fieldset>
+
+      <fieldset class="contactf">
+        <legend>Where should I reach you?</legend>
+        <label>First name<input type="text" name="name" autocomplete="given-name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      </fieldset>
+
+      <button class="btn btn-navy" type="submit">Send request</button>
+      <p class="fine" id="quote-status" role="status"></p>
+      <p class="fine">I only use your email to reply to this request.</p>
+    </form>
+  </div>
+</section>
+<script>
+(function(){
+  var f=document.getElementById("quote-form"), st=document.getElementById("quote-status");
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(f.access_key.value.indexOf("YOUR_")===0){st.textContent="This form is not connected yet.";return;}
+    var btn=f.querySelector("button[type=submit]"); btn.disabled=true; st.textContent="Sending\u2026";
+    var data={}; new FormData(f).forEach(function(v,k){data[k]=v;});
+    fetch(f.action,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(!j.success){throw new Error();}
+        var n=document.createElement("div"); n.className="thanks";
+        var h=document.createElement("h2"); h.textContent="Thank you, "+data.name+".";
+        var p=document.createElement("p"); p.textContent="Your request is in. I\u2019ll follow up by email soon.";
+        n.appendChild(h); n.appendChild(p); f.replaceWith(n);
+      })
+      .catch(function(){btn.disabled=false;st.textContent="Something went wrong. Please email info@cardinalpointsmapping.com instead.";});
+  });
+})();
+</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="index.html"><img class="mark" src="img/emblem-navy.png" alt="" width="44" height="44"><span>Cardinal Points<small>Farm Mapping Services</small></span></a>
+      <nav aria-label="Footer"><a href="index.html">Home</a><a href="maps.html">Maps</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    </div>
+    <p class="copy">&copy; 2026 Cardinal Points Mapping LLC</p>
+  </div>
+</footer>
+</body>
+</html>
