@@ -287,3 +287,23 @@ p{margin:0 0 1em}
 h2.mission{font-weight:500;letter-spacing:0}
 .mission-sub{font-size:1.15rem;max-width:36rem;margin:1.1rem auto 0;color:var(--muted);text-align:center}
 .goal{margin-top:3rem;padding-top:2.6rem;border-top:1px solid var(--rule)}
+.btn-ghost-dark{color:var(--navy);border-color:var(--navy)}
+.btn-ghost-dark:hover{background:rgba(27,47,82,.07);color:var(--navy)}
+.closing .btn{margin:.5rem .3rem 0}
+.qform fieldset{border:0;padding:0;margin:0 0 2.4rem}
+.qform legend{font-family:var(--serif-d);font-size:1.7rem;font-weight:500;color:var(--navy-deep);padding:0;margin-bottom:.3rem}
+.qform legend span{display:inline-block;width:1.7em;height:1.7em;line-height:1.7em;text-align:center;border:1.5px solid var(--navy);border-radius:50%;font-size:.7em;margin-right:.5em;vertical-align:.12em}
+.qform .hint{margin:0 0 1rem;color:var(--muted);font-size:1.05rem}
+.qform .opts{display:grid;gap:10px}
+.qform .opt{display:flex;align-items:center;gap:14px;background:var(--paper);border:1.5px solid var(--rule);padding:15px 18px;cursor:pointer;font-size:1.15rem;transition:.12s}
+.qform .opt:hover{border-color:var(--navy-soft)}
+.qform .opt input{accent-color:var(--navy);width:20px;height:20px;flex:none;margin:0}
+.qform .opt em{font-style:normal;color:var(--muted);font-size:.9em;margin-left:.4em}
+.qform .opt:has(input:checked){border-color:var(--navy);background:#fff;box-shadow:inset 0 0 0 1px var(--navy)}
+.qform .contactf{display:grid;gap:16px}
+.qform .contactf label{display:block;font-size:1.05rem;color:var(--muted)}
+.qform .contactf input{display:block;width:100%;margin-top:6px;font:inherit;font-size:1.2rem;padding:13px 14px;border:1.5px solid var(--rule);background:#fff;color:var(--navy-deep)}
+.qform .contactf input:focus{outline:2px solid var(--navy-soft);outline-offset:1px}
+.qform .btn{border:0;cursor:pointer}
+.qform .fine{margin-top:.9rem}
+.thanks{text-align:center;padding:2rem 0}
